@@ -1,0 +1,12 @@
+{
+  "name": "Muday Tutoring (ሙዳይ ትምህርት)",
+  "description": "Nationwide Ethiopian tutoring marketplace connecting families and students with verified teachers, university students, and toppers for home-to-home and online 1:1 lessons.",
+  "requestFramePermissions": [
+    "geolocation",
+    "camera",
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
