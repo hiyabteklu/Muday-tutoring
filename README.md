@@ -6,7 +6,7 @@ A nationwide Ethiopian tutoring marketplace concept for families and students to
 
 The repository contains a rich interactive **frontend prototype** built with React, TypeScript, Vite and Tailwind CSS. It currently uses seeded sample data and local component state. The visible Preview mode banner is intentional: authentication, persisted bookings, messaging, tutor verification, and real payments are not connected to production services yet.
 
-This branch prepares the website for a Vercel preview deployment. It does **not** connect Supabase or enable live transactions.
+The `main` branch contains the current Vercel preview deployment configuration. It does **not** connect Supabase or enable live transactions.
 
 ## Run locally
 
