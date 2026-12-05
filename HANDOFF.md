@@ -2,7 +2,17 @@
 
 **Read this first. Update it before your session ends (or after each major step).**
 
-Last updated: 2026-12-05, afternoon East Africa Time (UTC+3)
+Last updated: 2026-12-05, night East Africa Time (UTC+3)
+
+## The site is hidden on purpose
+
+The owner wants the website to be a surprise (for "her"; presumably the cofounder), so visitors see only an "Under development" screen (`src/components/ComingSoon.tsx`, commit `4d30957`). Do not remove it without the owner's say-so.
+
+- Preview: open the site with `?preview=CODE` once; the browser remembers it. `?preview=off` locks that browser again.
+- The owner has the code. Only its SHA-256 hash is in the repo. To change it, replace `CODE_HASH`.
+- This is a curtain, not security. The app code still ships to browsers; data is protected by RLS.
+- `index.html` title and description were made neutral and `noindex` added. The PWA manifest in `vite.config.ts` still has the product name and description.
+- To launch: render the app directly in `src/main.tsx` and restore the `index.html` meta tags (see git history).
 
 ## Check the Supabase connector first
 
@@ -16,11 +26,12 @@ The owner uses several accounts, and most of their agents are connected to a **d
 
 | Item | Status |
 |---|---|
-| Frontend on Vercel | Live; commit `e6efbf1` deployment READY (later commit `af5c50a` restyled the UI; check that its deployment is READY) |
+| Frontend on Vercel | Live, behind the "Under development" screen; check that the latest deployment is READY |
 | Custom domain and DNS | Done; site loaded on the owner's phone (2026-12-05) |
 | Supabase database | Done: schema, RLS, private documents bucket, levels and categories |
 | Vercel env vars | Done: `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`, `VITE_APP_MODE=demo` (production and preview) |
-| Email sign-up / sign-in | **Code deployed, not yet tested end to end** |
+| Email sign-up / sign-in | **Code deployed, not yet tested end to end** (0 users as of 2026-12-05) |
+| File uploads | Bucket and policies exist; **no app code yet** |
 | iOS-style UI skin | Pushed in `af5c50a` (`src/ios.css`, new `AccountBar` and `DemoModeBanner`); **not yet viewed on a device**; revert that commit if it breaks anything |
 | Native Android app | **Plan written** in `docs/09-android-native-app-plan.md`; no code yet |
 | Rest of the app | Still sample data |
@@ -40,17 +51,21 @@ Supabase's built-in email sender is meant for testing: as documented at the agen
 
 ### 2. Test sign-in
 
-On the live site tap **Sign in** (bar under the Preview banner) > Create a new account, using an email that belongs to the Supabase organization. Confirm by email, sign in, reload, sign out. Then check that a row appeared in `public.profiles`.
+On the live site (with preview access) tap **Sign in** (bar under the Preview banner) > Create a new account, using an email that belongs to the Supabase organization. Confirm by email, sign in, reload, sign out. Then check that a row appeared in `public.profiles`.
 
-### 3. After it works
+### 3. Tutor document upload (offered to the owner, awaiting go-ahead)
 
-Password reset (not built), profile screen, tutor registration, safe public tutor listing, bookings through server functions. The header still shows a fake OTP phone control from the prototype; the demo views in `src/App.tsx` (about 131 KB) are not tied to the signed-in user.
+A `tutor_documents` row needs an existing `tutor_profiles` row, so build a short tutor form, then upload to the private `tutor-documents` bucket under `<uid>/...` (max 5 MB; JPG, PNG, WebP, PDF). No extra API or service is needed. Test with a dummy file. Study materials (`resources` table) have no storage bucket or upload policy yet.
 
-### 4. Check sample data
+### 4. Later
+
+Password reset (not built), profile screen, safe public tutor listing, bookings through server functions. The header still shows a fake OTP phone control from the prototype; the demo views in `src/App.tsx` (about 131 KB) are not tied to the signed-in user.
+
+### 5. Check sample data
 
 The demo shows a payout phone number. Confirm that sample names and numbers are fictional.
 
-### 5. Native Android app
+### 6. Native Android app
 
 The owner will import this repo into Google AI Studio, which can see only one repo at a time, and have it build the Android app in a **new repo** using `docs/09-android-native-app-plan.md`. The Android repo cannot change Supabase. It will hand back draft SQL and function specs in `BACKEND_REQUESTS.md` and `/backend-requests/`. When the owner brings them here, review them, apply them as new migrations through the Muday connector, run the security advisor, and update this file.
 
@@ -91,6 +106,7 @@ Project `Muday_Tutoring`, ref `ninsmasttnfdeioshfoc`, `eu-west-1`. See `supabase
 - 2026-12-05: Vercel env vars added; email sign-in added (`e6efbf1`)
 - 2026-12-05: iOS-style UI skin pushed (`af5c50a`)
 - 2026-12-05: native Android app plan added (`docs/09-android-native-app-plan.md`)
+- 2026-12-05: "Under development" screen with private preview link (`4d30957`)
 - Old branch `implementation/vercel-website-readiness` exists; do not deploy from it
 
 ## Rules for agents
