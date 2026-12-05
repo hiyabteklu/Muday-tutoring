@@ -1,15 +1,28 @@
-# Supabase integration status
+# Supabase status
 
-Supabase is **not connected**. No Supabase connector was used, no project was inspected, and no database changes were made.
+- Project: `Muday_Tutoring`, ref `ninsmasttnfdeioshfoc`, region `eu-west-1`
+- URL: `https://ninsmasttnfdeioshfoc.supabase.co`
+- Migrations in `supabase/migrations/` were applied on 2026-12-05
+- The frontend does **not** call Supabase yet
 
-The current frontend is a Vite demo and does not yet call Supabase. The existing schema proposal is in `docs/04-database-schema.sql`; it is not a safe-to-apply migration because complete Row Level Security policies and server-side workflows are not yet supplied.
+The organization also holds another project, `Brana_Post`. It is unrelated: do not touch it.
 
-Before a live integration:
-- Convert the reviewed schema into ordered migrations.
-- Enable RLS on every exposed table and write least-privilege policies.
-- Add tests for parent/student, tutor, admin and unauthenticated access.
-- Keep service-role and provider secrets server-side only.
-- Implement real auth, bookings and messaging before exposing those features as live.
-- Verify payment provider webhooks server-side; never trust a browser redirect as proof of payment.
+## Access model
 
-Only `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` may eventually be exposed to the browser, after RLS is tested. Keep `VITE_APP_MODE=demo` until the production flows pass tests.
+- RLS is on for all public tables, and client roles have only the grants listed in the RLS migration
+- Roles, tutor approval, bookings, payments, wallets, payouts, conversations and notifications are created or changed server side only
+- Verification documents go in the private `tutor-documents` bucket under `<user id>/...`
+- New tables need RLS, explicit grants (revoke defaults first) and policies
+
+## Tested
+
+A rolled-back two-user test confirmed: own profile only; self-promotion to admin, self-approval and fake payments blocked; another user's tutor profile hidden; anonymous users read levels but not profiles. The security advisor returned no findings. Other policies and storage uploads are not yet tested.
+
+## Still missing
+
+- Auth provider setup (phone OTP needs an SMS provider)
+- Safe public tutor listing and search (tutor profiles are currently owner/admin only)
+- Server functions for submitting tutor verification, bookings, matching, conversations and payment webhooks
+- Regions, zones, woredas and subjects data
+
+Never put the service-role key or other secrets in browser code or the repo. `docs/04-database-schema.sql` is the original draft; the migrations are the current truth.
