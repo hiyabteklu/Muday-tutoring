@@ -6,7 +6,7 @@ This repository currently builds a Vite + React website. Vercel serves the gener
 
 1. Sign in to Vercel and choose **Add New → Project**.
 2. Import `hiyabteklu/Muday-tutoring`.
-3. Select branch `implementation/vercel-website-readiness` for the first preview. After review, merge it into `main` and set `main` as Production Branch.
+3. Select `main` as the Production Branch. All current website changes are committed directly to `main`.
 4. The repository's `vercel.json` configures:
    - Framework: Vite
    - Install: `bun install --frozen-lockfile`
