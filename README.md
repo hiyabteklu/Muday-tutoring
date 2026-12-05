@@ -1,5 +1,7 @@
 # Muday Tutoring (ሙዳይ ትምህርት)
 
+> **AI agents and new contributors: start with [HANDOFF.md](HANDOFF.md).**
+
 A nationwide Ethiopian tutoring marketplace concept for families and students to discover tutors for in-home and online lessons.
 
 ## Current implementation status
