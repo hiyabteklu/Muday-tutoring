@@ -9,8 +9,8 @@ Last updated: 2026-12-05, about 10:35 East Africa Time (UTC+3)
 | Item | Status |
 |---|---|
 | Frontend on Vercel | Production deployment READY at last check, `muday-tutoring.vercel.app` returned HTTP 200 |
-| Domains added in Vercel | Done: apex and `www` added and marked verified |
-| DNS pointing to Vercel | **NOT done** at last check: both hostnames `misconfigured: true` |
+| Domains added in Vercel | Done: apex and `www` |
+| DNS pointing to Vercel | **In progress**: owner is at the Cloudflare dashboard; Vercel shows "1 issue" on both |
 | HTTPS on the custom domain | Not tested |
 | Supabase database | Done: schema, RLS, private documents bucket, levels and categories |
 | Frontend connected to Supabase | **Not done** |
@@ -20,20 +20,18 @@ Last updated: 2026-12-05, about 10:35 East Africa Time (UTC+3)
 
 ### 1. Fix Cloudflare DNS (owner, with guidance)
 
-Vercel saw addresses `104.21.34.212` and `172.67.165.147` for both hostnames. These look like Cloudflare proxy addresses. The origin behind them has not been inspected; an earlier review found parking A records to `91.195.240.94`.
-
-Vercel's rank 1 recommendations on 2026-12-05 (confirm on its Domains screen):
+The Vercel dashboard (owner screenshot) asks for a CNAME on `@`. The `www` table was not visible in the screenshot; the value below for `www` comes from Vercel's API recommendation.
 
 | Type | Name | Value | Proxy |
 |---|---|---|---|
-| A | `@` | `216.198.79.1` (Vercel also lists `64.29.17.1`) | DNS only |
+| CNAME | `@` | `be0c5cfacbfd482c.vercel-dns-017.com` | DNS only |
 | CNAME | `www` | `be0c5cfacbfd482c.vercel-dns-017.com` | DNS only |
 
-Replace only conflicting `@` and `www` website records. Keep MX, TXT and unrelated records. No nameserver or DNSSEC changes. The apex redirects (308) to `www`. Then test both HTTPS URLs.
+Cloudflare > muday-tutoring.live > DNS > Records. Replace only conflicting `@` and `www` A, AAAA and CNAME records. Keep MX, TXT and unrelated records. No nameserver or DNSSEC changes. The apex redirects (308) to `www`. Then check Vercel and test both HTTPS URLs.
 
 ### 2. Connect the frontend: authentication first
 
-Choose a sign-in method (phone OTP needs an SMS provider; email is simpler to start), add the Supabase client, read `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY`, add them in Vercel, and keep `VITE_APP_MODE=demo` until flows pass tests. Then profiles, tutor registration, a safe public tutor listing, and bookings through server functions. `src/App.tsx` is about 131 KB; plan how to split it.
+Email sign-in was suggested (phone OTP needs an SMS provider); the owner has not decided. Add the Supabase client, read `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY`, add them in Vercel, and keep `VITE_APP_MODE=demo` until flows pass tests. Then profiles, tutor registration, a safe public tutor listing, and bookings through server functions. `src/App.tsx` is about 131 KB; plan how to split it.
 
 ## Supabase
 
@@ -58,6 +56,7 @@ The owner authorized Supabase use on 2026-12-05 to set up Muday according to thi
 - `6a26bb0`: first production deployment (`dpl_grwPmjzEnbcvcxY8EUtQmy5KBVdy`)
 - 2026-12-05: domains added in Vercel; handoff created (`5d4f445`)
 - 2026-12-05: Supabase migrations applied and committed (`c451f67`)
+- 2026-12-05: owner shared Vercel and Cloudflare screenshots; DNS values updated
 - Old branch `implementation/vercel-website-readiness` exists; do not deploy from it
 
 ## What is not real yet
@@ -80,4 +79,4 @@ Change "Last updated", the status table and "Next actions", and add a History li
 
 ## More documents
 
-`README.md` (its Supabase section may be outdated), `docs/DEPLOYMENT.md`, `supabase/README.md`, `docs/01` to `docs/08`. `docs/04-database-schema.sql` is the old draft; do not apply it.
+`README.md`, `docs/DEPLOYMENT.md`, `supabase/README.md`, `docs/01` to `docs/08`. `docs/04-database-schema.sql` is the old draft; do not apply it.
