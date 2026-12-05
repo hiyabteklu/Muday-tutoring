@@ -1,10 +1,6 @@
 import React from 'react';
 
 export default function DemoModeBanner() {
-  const isLive = import.meta.env.VITE_APP_MODE === 'live';
-
-  if (isLive) return null;
-
   return (
     <div
       role="status"
