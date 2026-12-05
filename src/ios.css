@@ -1,0 +1,486 @@
+/* ==========================================================================
+   iOS-style skin for Muday.
+   Imported after Tailwind in index.css. These rules are unlayered, so they
+   win over Tailwind utility classes without needing !important.
+   ========================================================================== */
+
+:root {
+  --spring: cubic-bezier(0.32, 1.28, 0.42, 1);
+  --smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --hairline: rgba(60, 60, 67, 0.12);
+  --glass: rgba(255, 255, 255, 0.72);
+  --fill: rgba(118, 118, 128, 0.1);
+  --fill-strong: rgba(118, 118, 128, 0.2);
+  --tint: #047857;
+  --tint-soft: rgba(4, 120, 87, 0.12);
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 30px -12px rgba(15, 23, 42, 0.12);
+  --shadow-float: 0 2px 6px rgba(15, 23, 42, 0.06), 0 24px 48px -16px rgba(15, 23, 42, 0.24);
+}
+
+html.dark {
+  color-scheme: dark;
+  --hairline: rgba(255, 255, 255, 0.1);
+  --glass: rgba(24, 28, 38, 0.68);
+  --fill: rgba(255, 255, 255, 0.07);
+  --fill-strong: rgba(255, 255, 255, 0.14);
+  --tint: #34d399;
+  --tint-soft: rgba(52, 211, 153, 0.16);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 32px -12px rgba(0, 0, 0, 0.6);
+  --shadow-float: 0 2px 6px rgba(0, 0, 0, 0.4), 0 24px 48px -16px rgba(0, 0, 0, 0.7);
+}
+
+/* ---------- Canvas ---------- */
+body {
+  -webkit-font-smoothing: antialiased;
+  background:
+    radial-gradient(1100px 480px at 8% -10%, rgba(16, 185, 129, 0.12), transparent 60%),
+    radial-gradient(900px 480px at 100% 0%, rgba(245, 158, 11, 0.09), transparent 55%),
+    #f3f5f7;
+  background-attachment: fixed;
+}
+html.dark body {
+  background:
+    radial-gradient(1100px 480px at 8% -10%, rgba(16, 185, 129, 0.14), transparent 60%),
+    radial-gradient(900px 480px at 100% 0%, rgba(245, 158, 11, 0.07), transparent 55%),
+    #070b12;
+  background-attachment: fixed;
+}
+#root .min-h-screen {
+  background: transparent;
+}
+
+h1, h2 { letter-spacing: -0.03em; }
+.text-xs { font-size: 13px; line-height: 1.45; }
+.text-\[11px\] { font-size: 12px; }
+
+/* ---------- Floating glass header + toolbar ---------- */
+header.sticky {
+  top: 10px;
+  margin: 10px clamp(8px, 2vw, 20px) 0;
+  border-radius: 9999px;
+  border: 1px solid var(--hairline);
+  background: var(--glass);
+  -webkit-backdrop-filter: saturate(1.8) blur(24px);
+  backdrop-filter: saturate(1.8) blur(24px);
+  box-shadow: var(--shadow-card);
+}
+header + div {
+  margin: 10px clamp(8px, 2vw, 20px) 0;
+  border: 1px solid var(--hairline);
+  border-radius: 28px;
+  background: var(--glass);
+  -webkit-backdrop-filter: saturate(1.6) blur(20px);
+  backdrop-filter: saturate(1.6) blur(20px);
+}
+header nav button {
+  padding: 7px 14px;
+  text-decoration: none;
+}
+header nav button:hover { background: var(--fill); }
+header nav button.underline {
+  background: var(--tint-soft);
+  text-decoration: none;
+}
+
+/* ---------- Buttons: pills with spring press ---------- */
+button {
+  border-radius: 9999px;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+button:not(:disabled) {
+  transition:
+    transform 0.45s var(--spring),
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    box-shadow 0.3s ease;
+}
+button:not(:disabled):active {
+  transform: scale(0.95);
+  transition-duration: 0.12s;
+}
+button:focus-visible {
+  outline: 3px solid rgba(16, 185, 129, 0.45);
+  outline-offset: 2px;
+}
+/* Buttons that behave like cards keep a soft rounded rectangle */
+button[class*="text-left"],
+button:has(> div, > p) {
+  border-radius: 20px;
+}
+button[class*="bg-emerald-700"],
+button[class*="bg-amber-600"] {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0) 55%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 6px 14px -8px rgba(15, 23, 42, 0.5);
+}
+
+/* ---------- Cards ---------- */
+[class*="rounded-2xl"]:not(img):not(button) { border-radius: 28px; }
+img[class*="rounded-2xl"] { border-radius: 22px; }
+[class*="rounded-xl"]:not(button):not(input):not(select):not(textarea):not(img) { border-radius: 20px; }
+div[class*="rounded-2xl"][class*="border"],
+article[class*="rounded-2xl"] {
+  border-color: var(--hairline);
+  box-shadow: var(--shadow-card);
+}
+article {
+  transition: transform 0.5s var(--spring), box-shadow 0.4s ease;
+}
+@media (hover: hover) {
+  article:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-float);
+  }
+}
+main img[alt^="Ethiopian"] {
+  animation: ios-kenburns 22s ease-in-out infinite alternate;
+}
+
+/* ---------- Segmented controls (role, language, lesson mode) ---------- */
+.p-1.rounded-xl {
+  border-radius: 9999px;
+  background-color: var(--fill);
+  border-color: transparent;
+  padding: 3px;
+}
+
+/* ---------- Form fields ---------- */
+:is(input, select, textarea):not([type="range"], [type="checkbox"], [type="radio"], [type="file"]) {
+  background-color: var(--fill);
+  border: 1px solid transparent;
+  color: inherit;
+  transition: box-shadow 0.35s var(--spring), background-color 0.25s ease, border-color 0.25s ease;
+}
+:is(input, select):not([type="range"], [type="checkbox"], [type="radio"], [type="file"]) {
+  border-radius: 9999px;
+  padding-inline: 16px;
+}
+textarea {
+  border-radius: 22px;
+  padding: 12px 16px;
+}
+:is(input, select, textarea):not([type="range"], [type="checkbox"], [type="radio"], [type="file"]):focus {
+  outline: none;
+  border-color: rgba(16, 185, 129, 0.6);
+  background-color: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.2);
+}
+html.dark :is(input, select, textarea):not([type="range"], [type="checkbox"], [type="radio"], [type="file"]):focus {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+select {
+  -webkit-appearance: none;
+  appearance: none;
+  padding-right: 38px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%23888' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+}
+
+/* iOS slider */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 28px;
+  background: transparent;
+}
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--fill-strong);
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 26px;
+  height: 26px;
+  margin-top: -10px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2), 0 4px 10px rgba(0, 0, 0, 0.18);
+  transition: transform 0.3s var(--spring);
+}
+input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.12); }
+input[type="range"]::-moz-range-track {
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--fill-strong);
+}
+input[type="range"]::-moz-range-thumb {
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2), 0 4px 10px rgba(0, 0, 0, 0.18);
+}
+
+/* iOS switch for checkboxes */
+input[type="checkbox"] {
+  -webkit-appearance: none;
+  appearance: none;
+  position: relative;
+  flex-shrink: 0;
+  width: 46px;
+  height: 28px;
+  border-radius: 9999px;
+  background: var(--fill-strong);
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+input[type="checkbox"]::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
+  transition: transform 0.45s var(--spring), width 0.25s ease;
+}
+input[type="checkbox"]:checked { background: var(--tint); }
+input[type="checkbox"]:checked::before { transform: translateX(18px); }
+input[type="checkbox"]:active::before { width: 28px; }
+input[type="checkbox"]:checked:active::before { transform: translateX(14px); }
+
+/* ---------- Mobile bottom nav: floating dock with sliding pill ---------- */
+nav[aria-label="Mobile Bottom Navigation"] {
+  left: 12px;
+  right: 12px;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 10px);
+  height: 64px;
+  padding: 6px;
+  border: 1px solid var(--hairline);
+  border-radius: 9999px;
+  background: var(--glass);
+  -webkit-backdrop-filter: saturate(1.8) blur(24px);
+  backdrop-filter: saturate(1.8) blur(24px);
+  box-shadow: var(--shadow-float);
+}
+nav[aria-label="Mobile Bottom Navigation"]::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  left: 6px;
+  width: calc((100% - 12px) / 5);
+  border-radius: 9999px;
+  background: var(--tint-soft);
+  transition: transform 0.6s var(--spring);
+}
+nav[aria-label="Mobile Bottom Navigation"]:has(> button:nth-child(2)[class*="font-semibold"])::before { transform: translateX(100%); }
+nav[aria-label="Mobile Bottom Navigation"]:has(> button:nth-child(3)[class*="font-semibold"])::before { transform: translateX(200%); }
+nav[aria-label="Mobile Bottom Navigation"]:has(> button:nth-child(4)[class*="font-semibold"])::before { transform: translateX(300%); }
+nav[aria-label="Mobile Bottom Navigation"]:has(> button:nth-child(5)[class*="font-semibold"])::before { transform: translateX(400%); }
+nav[aria-label="Mobile Bottom Navigation"] > button {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+}
+nav[aria-label="Mobile Bottom Navigation"] > button[class*="font-semibold"] svg {
+  animation: ios-bounce 0.55s var(--spring);
+}
+
+/* ---------- Toast: floating glass capsule ---------- */
+.max-w-7xl.mx-auto.w-full.pt-4 {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 14px);
+  left: 0;
+  right: 0;
+  z-index: 80;
+  max-width: none;
+  margin: 0;
+  padding: 0 14px;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+.max-w-7xl.mx-auto.w-full.pt-4 > div {
+  pointer-events: auto;
+  width: min(100%, 560px);
+  padding: 12px 18px;
+  border-radius: 26px;
+  font-size: 13px;
+  line-height: 1.4;
+  background: rgba(6, 78, 59, 0.9);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  box-shadow: var(--shadow-float);
+  animation: ios-toast 0.65s var(--spring) backwards;
+}
+
+/* ---------- Modals: spring in, bottom sheet on phones ---------- */
+.fixed.inset-0 {
+  animation: ios-fade 0.3s ease-out backwards;
+}
+.fixed.inset-0 > div {
+  box-shadow: var(--shadow-float);
+  animation: ios-sheet 0.6s var(--spring) backwards;
+}
+@media (max-width: 639px) {
+  .fixed.inset-0.items-center.justify-center {
+    align-items: flex-end;
+    padding: 0;
+  }
+  .fixed.inset-0.items-center.justify-center > div {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    max-height: 92dvh;
+    overflow-y: auto;
+    border-radius: 28px 28px 0 0;
+    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 24px);
+    animation-name: ios-sheet-up;
+    animation-duration: 0.65s;
+  }
+  .fixed.inset-0.items-center.justify-center > div::before {
+    content: "";
+    display: block;
+    width: 36px;
+    height: 5px;
+    margin: -8px auto 14px;
+    border-radius: 9999px;
+    background: var(--fill-strong);
+  }
+}
+
+/* ---------- Page and list transitions ---------- */
+main > * {
+  animation: ios-rise 0.7s var(--spring) backwards;
+}
+main > *:nth-child(2) { animation-delay: 0.06s; }
+main > *:nth-child(3) { animation-delay: 0.12s; }
+main > *:nth-child(n + 4) { animation-delay: 0.18s; }
+article {
+  animation: ios-pop 0.6s var(--spring) backwards;
+}
+article:nth-child(2) { animation-delay: 0.08s; }
+article:nth-child(3) { animation-delay: 0.16s; }
+article:nth-child(4) { animation-delay: 0.24s; }
+article:nth-child(n + 5) { animation-delay: 0.3s; }
+main .space-y-4 > div[class*="rounded-2xl"],
+main .space-y-3 > div[class*="rounded-2xl"] {
+  animation: ios-pop 0.55s var(--spring) backwards;
+}
+
+/* ---------- Account bar + banner ---------- */
+.ios-banner {
+  background: rgba(251, 191, 36, 0.18);
+  border: 1px solid rgba(217, 119, 6, 0.25);
+  color: #78350f;
+}
+html.dark .ios-banner { color: #fde68a; }
+
+.ios-account {
+  border: 1px solid var(--hairline);
+  border-radius: 28px;
+  background: var(--glass);
+  -webkit-backdrop-filter: saturate(1.8) blur(24px);
+  backdrop-filter: saturate(1.8) blur(24px);
+  box-shadow: var(--shadow-card);
+}
+.ios-avatar {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--tint-soft);
+  color: var(--tint);
+  font-size: 13px;
+  font-weight: 700;
+}
+.ios-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.5s var(--smooth), opacity 0.3s ease;
+}
+.ios-collapse[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.ios-collapse > div {
+  min-height: 0;
+  overflow: hidden;
+}
+.ios-collapse[data-open="true"] .ios-field {
+  animation: ios-rise 0.6s var(--spring) backwards;
+  animation-delay: calc(var(--i, 0) * 50ms + 80ms);
+}
+.ios-seg {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 3px;
+  border-radius: 9999px;
+  background: var(--fill);
+}
+.ios-seg::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: calc((100% - 6px) / 2);
+  border-radius: 9999px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12), 0 4px 10px -2px rgba(0, 0, 0, 0.12);
+  transition: transform 0.55s var(--spring);
+}
+html.dark .ios-seg::before { background: rgba(255, 255, 255, 0.16); }
+.ios-seg[data-pos="1"]::before { transform: translateX(100%); }
+.ios-seg > button {
+  position: relative;
+  z-index: 1;
+  transition: opacity 0.25s ease;
+}
+.ios-seg > button[aria-pressed="false"] { opacity: 0.55; }
+
+/* ---------- Keyframes ---------- */
+@keyframes ios-rise {
+  from { opacity: 0; transform: translateY(16px) scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes ios-pop {
+  from { opacity: 0; transform: translateY(12px) scale(0.93); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes ios-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes ios-sheet {
+  from { opacity: 0; transform: translateY(28px) scale(0.94); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes ios-sheet-up {
+  from { transform: translateY(100%); }
+  to { transform: none; }
+}
+@keyframes ios-toast {
+  from { opacity: 0; transform: translateY(-30px) scale(0.9); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes ios-bounce {
+  0% { transform: scale(1); }
+  40% { transform: translateY(-3px) scale(1.18); }
+  100% { transform: scale(1); }
+}
+@keyframes ios-kenburns {
+  from { transform: scale(1); }
+  to { transform: scale(1.07); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
