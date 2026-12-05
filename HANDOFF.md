@@ -2,7 +2,7 @@
 
 **Read this first. Update it before your session ends (or after each major step).**
 
-Last updated: 2026-12-05, about 11:00 East Africa Time (UTC+3)
+Last updated: 2026-12-05, afternoon East Africa Time (UTC+3)
 
 ## Check the Supabase connector first
 
@@ -16,11 +16,13 @@ The owner uses several accounts, and most of their agents are connected to a **d
 
 | Item | Status |
 |---|---|
-| Frontend on Vercel | Live; commit `e6efbf1` deployment READY |
+| Frontend on Vercel | Live; commit `e6efbf1` deployment READY (later commit `af5c50a` restyled the UI; check that its deployment is READY) |
 | Custom domain and DNS | Done; site loaded on the owner's phone (2026-12-05) |
 | Supabase database | Done: schema, RLS, private documents bucket, levels and categories |
 | Vercel env vars | Done: `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`, `VITE_APP_MODE=demo` (production and preview) |
 | Email sign-up / sign-in | **Code deployed, not yet tested end to end** |
+| iOS-style UI skin | Pushed in `af5c50a` (`src/ios.css`, new `AccountBar` and `DemoModeBanner`); **not yet viewed on a device**; revert that commit if it breaks anything |
+| Native Android app | **Plan written** in `docs/09-android-native-app-plan.md`; no code yet |
 | Rest of the app | Still sample data |
 
 ## Next actions
@@ -48,6 +50,10 @@ Password reset (not built), profile screen, tutor registration, safe public tuto
 
 The demo shows a payout phone number. Confirm that sample names and numbers are fictional.
 
+### 5. Native Android app
+
+The owner will import this repo into Google AI Studio, which can see only one repo at a time, and have it build the Android app in a **new repo** using `docs/09-android-native-app-plan.md`. The Android repo cannot change Supabase. It will hand back draft SQL and function specs in `BACKEND_REQUESTS.md` and `/backend-requests/`. When the owner brings them here, review them, apply them as new migrations through the Muday connector, run the security advisor, and update this file.
+
 ## Auth code
 
 `src/lib/auth.ts` (Supabase Auth REST calls, no new dependency; session kept in localStorage) and `src/components/AccountBar.tsx`, mounted in `src/main.tsx`. Consider `@supabase/supabase-js` when adding data features. Type check was not run by the agent; check GitHub Actions.
@@ -74,7 +80,7 @@ Project `Muday_Tutoring`, ref `ninsmasttnfdeioshfoc`, `eu-west-1`. See `supabase
 - Stack: React, Vite, TypeScript, Tailwind CSS 4, Bun, PWA (not Next.js)
 - Vercel: team `hiyab` (Hobby), project ID `prj_hOSEHzN2wWvwxiq96wFtx0ft5QPP`, team ID `team_dpJG1LZySzdDSGslLWYJIw3S`
 - Build: `bun install --frozen-lockfile`, `bun run build`, output `dist`
-- Long-term: dedicated Android app sharing the same backend and users
+- Long-term: dedicated native Android app (Kotlin, Jetpack Compose) sharing the same backend and users; plan in `docs/09-android-native-app-plan.md`
 
 ## History
 
@@ -83,6 +89,8 @@ Project `Muday_Tutoring`, ref `ninsmasttnfdeioshfoc`, `eu-west-1`. See `supabase
 - 2026-12-05: Supabase migrations applied (`c451f67`)
 - 2026-12-05: Cloudflare DNS updated; site live on the custom domain
 - 2026-12-05: Vercel env vars added; email sign-in added (`e6efbf1`)
+- 2026-12-05: iOS-style UI skin pushed (`af5c50a`)
+- 2026-12-05: native Android app plan added (`docs/09-android-native-app-plan.md`)
 - Old branch `implementation/vercel-website-readiness` exists; do not deploy from it
 
 ## Rules for agents
