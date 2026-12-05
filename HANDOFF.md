@@ -2,7 +2,7 @@
 
 **Read this first. Update it before your session ends (or after each major step).**
 
-Last updated: 2026-12-05, about 10:35 East Africa Time (UTC+3)
+Last updated: 2026-12-05, about 10:45 East Africa Time (UTC+3)
 
 ## Status at a glance
 
@@ -10,24 +10,19 @@ Last updated: 2026-12-05, about 10:35 East Africa Time (UTC+3)
 |---|---|
 | Frontend on Vercel | Production deployment READY at last check, `muday-tutoring.vercel.app` returned HTTP 200 |
 | Domains added in Vercel | Done: apex and `www` |
-| DNS pointing to Vercel | **In progress**: owner is at the Cloudflare dashboard; Vercel shows "1 issue" on both |
-| HTTPS on the custom domain | Not tested |
+| DNS pointing to Vercel | **Done**: Vercel reports `misconfigured: false` for both |
+| HTTPS on the custom domain | **Not yet confirmed** (agent fetch of `www` failed; ask the owner to test in a browser) |
 | Supabase database | Done: schema, RLS, private documents bucket, levels and categories |
 | Frontend connected to Supabase | **Not done** |
 | Real marketplace features | Not built |
 
 ## Next actions
 
-### 1. Fix Cloudflare DNS (owner, with guidance)
+### 1. Confirm HTTPS
 
-The Vercel dashboard (owner screenshot) asks for a CNAME on `@`. The `www` table was not visible in the screenshot; the value below for `www` comes from Vercel's API recommendation.
+Open `https://www.muday-tutoring.live` and `https://muday-tutoring.live` (redirects 308 to `www`). If there is a certificate error, wait a few minutes and check Vercel > Domains.
 
-| Type | Name | Value | Proxy |
-|---|---|---|---|
-| CNAME | `@` | `be0c5cfacbfd482c.vercel-dns-017.com` | DNS only |
-| CNAME | `www` | `be0c5cfacbfd482c.vercel-dns-017.com` | DNS only |
-
-Cloudflare > muday-tutoring.live > DNS > Records. Replace only conflicting `@` and `www` A, AAAA and CNAME records. Keep MX, TXT and unrelated records. No nameserver or DNSSEC changes. The apex redirects (308) to `www`. Then check Vercel and test both HTTPS URLs.
+Cloudflare has two records, both CNAME to `be0c5cfacbfd482c.vercel-dns-017.com`, DNS only: `@` and `www`. The old parking A records (`91.195.240.94`, including the `*` wildcard) were removed. Keep them DNS only; ignore Cloudflare's suggestion to proxy for now.
 
 ### 2. Connect the frontend: authentication first
 
@@ -56,7 +51,7 @@ The owner authorized Supabase use on 2026-12-05 to set up Muday according to thi
 - `6a26bb0`: first production deployment (`dpl_grwPmjzEnbcvcxY8EUtQmy5KBVdy`)
 - 2026-12-05: domains added in Vercel; handoff created (`5d4f445`)
 - 2026-12-05: Supabase migrations applied and committed (`c451f67`)
-- 2026-12-05: owner shared Vercel and Cloudflare screenshots; DNS values updated
+- 2026-12-05: owner updated Cloudflare DNS; verified through Vercel's domain config
 - Old branch `implementation/vercel-website-readiness` exists; do not deploy from it
 
 ## What is not real yet
